@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "handsonarcana_tests",
+  "version": "1",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "dev.handsonarcana.test.MortarClientTest"
+    ],
+    "fabric-gametest": [
+      "dev.handsonarcana.test.MortarTests"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "block.handsonarcana.alchemical_mortar": "Алхимическая ступка",
+  "hint.handsonarcana.pestle": "Возьмите пестик и растирайте ингредиент по дну чаши",
+  "hint.handsonarcana.start": "Положите ингредиент в чашу и возьмите пестик с подставки.",
+  "gamerule.handsonarcana.grinding_sensitivity": "Чувствительность пестика",
+  "gamerule.handsonarcana.grinding_sensitivity.description": "Скорость помола при том же движении мыши в процентах."
+}

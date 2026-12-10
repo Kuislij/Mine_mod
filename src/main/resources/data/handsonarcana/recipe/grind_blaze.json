@@ -1,0 +1,14 @@
+{
+  "type": "handsonarcana:grinding",
+  "ingredient": "minecraft:blaze_rod",
+  "steps": [
+    {
+      "grind": 42
+    }
+  ],
+  "result": {
+    "id": "minecraft:blaze_powder",
+    "count": 2
+  },
+  "powder_rgb": 16097844
+}

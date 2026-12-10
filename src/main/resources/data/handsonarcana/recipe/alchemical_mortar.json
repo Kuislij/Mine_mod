@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S C",
+    " S ",
+    "PPP"
+  ],
+  "key": {
+    "S": "minecraft:polished_deepslate",
+    "C": "minecraft:copper_ingot",
+    "P": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "handsonarcana:alchemical_mortar"
+  }
+}

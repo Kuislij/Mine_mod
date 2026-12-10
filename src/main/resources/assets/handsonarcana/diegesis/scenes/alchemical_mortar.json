@@ -1,0 +1,151 @@
+{
+  "work_plane": 6,
+  "idle_visible": true,
+  "camera": {
+    "position": [
+      8,
+      27,
+      -10
+    ],
+    "target": [
+      8,
+      5.6,
+      8
+    ],
+    "fov": 36
+  },
+  "interface": {
+    "inventory_panel": false,
+    "highlight_color": "#69EED5A1"
+  },
+  "inventory_drawer": {
+    "layout": "hotbar",
+    "carry_size": 3.0,
+    "always_open": true
+  },
+  "nodes": [
+    {
+      "id": "bowl",
+      "pos": [
+        7,
+        5.9,
+        9
+      ],
+      "slot": {
+        "slot": "bowl",
+        "display": "flat",
+        "size": 6.7,
+        "item_size": 5.2,
+        "counts": "never",
+        "highlight": false
+      }
+    },
+    {
+      "id": "product",
+      "pos": [
+        7,
+        6,
+        9
+      ],
+      "slot": {
+        "slot": "product",
+        "display": "flat",
+        "size": 6.6,
+        "item_size": 5,
+        "counts": "hover",
+        "highlight": false
+      }
+    },
+    {
+      "id": "pestle",
+      "pos": [
+        13.6,
+        2.1,
+        7.6
+      ],
+      "rotation": [
+        -14,
+        0,
+        -8
+      ],
+      "visual": {
+        "model": "handsonarcana:diegesis/pestle"
+      },
+      "collider": {
+        "from": [
+          -1.3,
+          0,
+          -1.3
+        ],
+        "to": [
+          1.3,
+          6.6,
+          1.3
+        ]
+      },
+      "grabbable": {
+        "grip": [
+          0,
+          4,
+          0
+        ],
+        "lift": 4,
+        "sway": 0.35
+      }
+    },
+    {
+      "id": "grains",
+      "pos": [
+        7,
+        5.65,
+        9
+      ],
+      "pickable": false,
+      "visual": {
+        "model": "handsonarcana:diegesis/grains"
+      }
+    },
+    {
+      "collider": {
+        "to": [
+          5.3,
+          1.4,
+          3.9
+        ],
+        "from": [
+          -5.3,
+          -0.4,
+          -3.9
+        ]
+      },
+      "extra": {
+        "rest": {
+          "turn": [
+            50,
+            14,
+            0
+          ],
+          "offset": [
+            14.5,
+            -8.55,
+            3
+          ],
+          "scale": 0.55
+        }
+      },
+      "hidden": true,
+      "scale": 0.66,
+      "id": "book_open",
+      "pos": [
+        -1,
+        11,
+        10
+      ],
+      "rotation": [
+        -50,
+        0,
+        0
+      ]
+    }
+  ]
+}

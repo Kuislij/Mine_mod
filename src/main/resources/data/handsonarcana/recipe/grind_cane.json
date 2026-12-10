@@ -1,0 +1,14 @@
+{
+  "type": "handsonarcana:grinding",
+  "ingredient": "minecraft:sugar_cane",
+  "steps": [
+    {
+      "grind": 30
+    }
+  ],
+  "result": {
+    "id": "minecraft:sugar",
+    "count": 1
+  },
+  "powder_rgb": 15656902
+}

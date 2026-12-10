@@ -1,0 +1,7 @@
+{
+  "block.handsonarcana.alchemical_mortar": "Alchemical Mortar",
+  "hint.handsonarcana.pestle": "Pick up the pestle and grind across the bowl",
+  "hint.handsonarcana.start": "Place an ingredient in the bowl and pick up the pestle.",
+  "gamerule.handsonarcana.grinding_sensitivity": "Pestle sensitivity",
+  "gamerule.handsonarcana.grinding_sensitivity.description": "Grinding speed for the same mouse movement, as a percentage."
+}

@@ -1,0 +1,14 @@
+{
+  "type": "handsonarcana:grinding",
+  "ingredient": "minecraft:poppy",
+  "steps": [
+    {
+      "grind": 22
+    }
+  ],
+  "result": {
+    "id": "minecraft:red_dye",
+    "count": 1
+  },
+  "powder_rgb": 12272445
+}
