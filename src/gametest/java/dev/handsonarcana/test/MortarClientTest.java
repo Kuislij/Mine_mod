@@ -50,25 +50,25 @@ public class MortarClientTest implements FabricClientGameTest {
                     && page.ingredients().getFirst().test(new ItemStack(input))), 60);
             ctx.runOnClient(mc -> view().takeFromInventory(1));
             ctx.waitFor(mc -> mc.player.inventoryMenu.getCarried().is(input), 60);
-            point(ctx, 7, 5.9f, 9);
+            SceneInput.point(ctx, 7, 5.9f, 9);
             ctx.takeScreenshot("mortar-placing");
             keys.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
             ctx.waitFor(mc -> view().state().getItem(MortarLogic.BOWL).is(input), 60);
             ctx.getInput().setCursorPos(50, 50);
             ctx.waitTicks(125);
             ctx.takeScreenshot("mortar-loaded");
-            point(ctx, 13.9f, 5.1f, 7);
+            SceneInput.point(ctx, 13.9f, 5.1f, 7);
             keys.holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
             for (int i = 0; i < 80; i++) {
                 double angle = i * 0.48;
-                point(ctx, 7 + (float)Math.cos(angle)*2.6f, 6, 9 + (float)Math.sin(angle)*2.6f);
+                SceneInput.point(ctx, 7 + (float)Math.cos(angle)*2.6f, 6, 9 + (float)Math.sin(angle)*2.6f);
                 if (i == 9) ctx.takeScreenshot("mortar-grinding");
                 if (ctx.computeOnClient(mc -> view().state().getItem(MortarLogic.PRODUCT).is(result))) break;
             }
             keys.releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
             ctx.waitFor(mc -> view().state().getItem(MortarLogic.PRODUCT).is(result), 40);
             ctx.waitTicks(16);
-            point(ctx, 7, 6, 9);
+            SceneInput.point(ctx, 7, 6, 9);
             ctx.takeScreenshot("mortar-finished");
             keys.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
             ctx.waitFor(mc -> mc.player.inventoryMenu.getCarried().is(result), 60);
@@ -119,23 +119,4 @@ public class MortarClientTest implements FabricClientGameTest {
     }
 
     private static StationView view() { return DiegesisClient.focusedStation().orElseThrow(); }
-
-    // Invert the public scene projection for the current camera and aspect ratio.
-    private static void point(ClientGameTestContext ctx, float x, float y, float z) {
-        double[] xy = ctx.computeOnClient(mc -> {
-            StationView view = view();
-            float u = .5f, v = .5f;
-            for (int i = 0; i < 6; i++) {
-                var p = view.screenOn(u, v, y).orElseThrow();
-                var a = view.screenOn(u + .001f, v, y).orElseThrow().sub(p);
-                var b = view.screenOn(u, v + .001f, y).orElseThrow().sub(p);
-                float dx = x - p.x, dz = z - p.z, det = a.x*b.z - b.x*a.z;
-                u += .001f * (dx*b.z - dz*b.x) / det;
-                v += .001f * (dz*a.x - dx*a.z) / det;
-            }
-            return new double[]{u*mc.getWindow().getScreenWidth(), v*mc.getWindow().getScreenHeight()};
-        });
-        ctx.getInput().setCursorPos(xy[0], xy[1]);
-        ctx.waitTick();
-    }
 }

@@ -1,4 +1,9 @@
 {
+  "block.handsonarcana.dosing_table": "Alchemist's Measuring Tray",
+  "hint.handsonarcana.dosing": "Set a water bottle on the brass rest. Hold the pitcher over the measure.",
+  "hint.handsonarcana.bottle": "Bottle rest",
+  "hint.handsonarcana.pitcher": "Pitcher · %s / %s mB",
+  "hint.handsonarcana.measure": "Measure · %s / %s mB",
   "block.handsonarcana.alchemical_mortar": "Alchemical Mortar",
   "hint.handsonarcana.pestle": "Pick up the pestle and grind across the bowl",
   "hint.handsonarcana.start": "Place an ingredient in the bowl and pick up the pestle.",

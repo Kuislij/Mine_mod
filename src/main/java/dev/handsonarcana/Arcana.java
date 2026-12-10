@@ -48,6 +48,7 @@ public final class Arcana implements ModInitializer {
     }
 
     @Override public void onInitialize() {
+        dev.handsonarcana.dosing.DosingStation.register();
         Registry.register(BuiltInRegistries.BLOCK, BLOCK_KEY, BLOCK);
         var itemKey = ResourceKey.create(Registries.ITEM, MORTAR);
         Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(BLOCK,

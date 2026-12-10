@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BCB",
+    "PPP"
+  ],
+  "key": {
+    "B": "minecraft:glass_bottle",
+    "C": "minecraft:copper_ingot",
+    "P": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "handsonarcana:dosing_table"
+  }
+}

@@ -1,4 +1,9 @@
 {
+  "block.handsonarcana.dosing_table": "Алхимический мерный поднос",
+  "hint.handsonarcana.dosing": "Поставьте бутылочку воды на латунную подставку. Поднесите кувшин к мернику.",
+  "hint.handsonarcana.bottle": "Подставка для бутылочки",
+  "hint.handsonarcana.pitcher": "Кувшин · %s / %s мВ",
+  "hint.handsonarcana.measure": "Мерник · %s / %s мВ",
   "block.handsonarcana.alchemical_mortar": "Алхимическая ступка",
   "hint.handsonarcana.pestle": "Возьмите пестик и растирайте ингредиент по дну чаши",
   "hint.handsonarcana.start": "Положите ингредиент в чашу и возьмите пестик с подставки.",

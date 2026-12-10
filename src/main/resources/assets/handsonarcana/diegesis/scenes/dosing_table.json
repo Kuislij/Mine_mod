@@ -1,0 +1,142 @@
+{
+  "work_plane": 3,
+  "idle_visible": true,
+  "camera": {
+    "position": [
+      8,
+      27,
+      -12
+    ],
+    "target": [
+      8,
+      4.7,
+      8
+    ],
+    "fov": 36
+  },
+  "interface": {
+    "inventory_panel": false
+  },
+  "inventory_drawer": {
+    "layout": "hotbar",
+    "always_open": true
+  },
+  "nodes": [
+    {
+      "id": "pitcher",
+      "pos": [
+        4.5,
+        1.6,
+        9.5
+      ],
+      "visual": {
+        "model": "handsonarcana:diegesis/pitcher",
+        "glass": 0.72,
+        "double_sided": true
+      },
+      "collider": {
+        "from": [
+          -2,
+          0,
+          -2
+        ],
+        "to": [
+          2.9,
+          6.8,
+          2
+        ]
+      },
+      "grabbable": {
+        "lift": 5,
+        "grip": [
+          1,
+          3.8,
+          0
+        ]
+      },
+      "tank": {
+        "tank": "pitcher",
+        "inner": {
+          "from": [
+            -1.6,
+            0.38,
+            -1.6
+          ],
+          "to": [
+            1.6,
+            6.4,
+            1.6
+          ]
+        },
+        "spout": [
+          -2.6,
+          6.65,
+          0
+        ],
+        "pour_angle": 130,
+        "pour_range": 1.75
+      }
+    },
+    {
+      "id": "measure",
+      "pos": [
+        12,
+        1.6,
+        10
+      ],
+      "visual": {
+        "model": "handsonarcana:diegesis/measure",
+        "glass": 0.72,
+        "double_sided": true
+      },
+      "collider": {
+        "from": [
+          -2.35,
+          0,
+          -2.35
+        ],
+        "to": [
+          2.35,
+          4.8,
+          2.35
+        ]
+      },
+      "tank": {
+        "tank": "measure",
+        "inner": {
+          "from": [
+            -2,
+            0.38,
+            -2
+          ],
+          "to": [
+            2,
+            4.65,
+            2
+          ]
+        },
+        "opening": [
+          0,
+          4.8,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bottle",
+      "pos": [
+        8,
+        2.1,
+        3.5
+      ],
+      "slot": {
+        "slot": "bottle",
+        "display": "flat",
+        "size": 4.7,
+        "item_size": 4.3,
+        "counts": "never",
+        "highlight": true
+      }
+    }
+  ]
+}

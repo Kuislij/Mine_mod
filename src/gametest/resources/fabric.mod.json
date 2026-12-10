@@ -5,10 +5,12 @@
   "environment": "*",
   "entrypoints": {
     "fabric-client-gametest": [
+      "dev.handsonarcana.test.DosingClientTest",
       "dev.handsonarcana.test.MortarClientTest"
     ],
     "fabric-gametest": [
-      "dev.handsonarcana.test.MortarTests"
+      "dev.handsonarcana.test.MortarTests",
+      "dev.handsonarcana.test.DosingTests"
     ]
   }
 }
