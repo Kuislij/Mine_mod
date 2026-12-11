@@ -1,0 +1,33 @@
+{
+  "textures": {
+    "particle": "handsonarcana:block/walnut",
+    "wood": "handsonarcana:block/walnut",
+    "brass": "handsonarcana:block/brass",
+    "inset": "handsonarcana:block/verdigris",
+    "glass": "minecraft:block/light_blue_stained_glass",
+    "copper": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {"name":"copper foot","from":[6.48,0,6.48],"to":[9.52,0.25,9.52],"faces":{"north":{"texture":"#copper"},"east":{"texture":"#copper"},"south":{"texture":"#copper"},"west":{"texture":"#copper"},"up":{"texture":"#copper"},"down":{"texture":"#copper"}}},
+    {"name":"cup floor","from":[6,0.25,6],"to":[10,0.45,10],"faces":{"north":{"texture":"#inset"},"east":{"texture":"#inset"},"south":{"texture":"#inset"},"west":{"texture":"#inset"},"up":{"texture":"#inset"},"down":{"texture":"#inset"}}},
+    {"name":"front wall","from":[6,0.43,6],"to":[10,3.15,6.27],"faces":{"north":{"texture":"#copper"},"east":{"texture":"#copper"},"south":{"texture":"#copper"},"west":{"texture":"#copper"},"up":{"texture":"#copper"},"down":{"texture":"#copper"}}},
+    {"name":"back wall","from":[6,0.43,9.73],"to":[10,3.15,10],"faces":{"north":{"texture":"#copper"},"east":{"texture":"#copper"},"south":{"texture":"#copper"},"west":{"texture":"#copper"},"up":{"texture":"#copper"},"down":{"texture":"#copper"}}},
+    {"name":"left wall","from":[6,0.43,6.27],"to":[6.27,3.15,9.73],"faces":{"north":{"texture":"#copper"},"east":{"texture":"#copper"},"south":{"texture":"#copper"},"west":{"texture":"#copper"},"up":{"texture":"#copper"},"down":{"texture":"#copper"}}},
+    {"name":"right wall","from":[9.73,0.43,6.27],"to":[10,3.15,9.73],"faces":{"north":{"texture":"#copper"},"east":{"texture":"#copper"},"south":{"texture":"#copper"},"west":{"texture":"#copper"},"up":{"texture":"#copper"},"down":{"texture":"#copper"}}},
+    {"name":"front rim","from":[5.92,3.12,5.92],"to":[10.08,3.36,6.3],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"back rim","from":[5.92,3.12,9.7],"to":[10.08,3.36,10.08],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"left rim","from":[5.92,3.12,6.3],"to":[6.3,3.36,9.7],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"right rim","from":[9.7,3.12,6.3],"to":[10.08,3.36,9.7],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"return lip","from":[5.45,3.02,7.45],"to":[6.16,3.4,8.55],"faces":{"north":{"texture":"#copper"},"east":{"texture":"#copper"},"south":{"texture":"#copper"},"west":{"texture":"#copper"},"up":{"texture":"#copper"},"down":{"texture":"#copper"}}},
+    {"name":"handle top","from":[9.94,2.38,7.58],"to":[11,2.69,8.42],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"handle grip","from":[10.72,1.12,7.58],"to":[11.05,2.69,8.42],"faces":{"north":{"texture":"#wood"},"east":{"texture":"#wood"},"south":{"texture":"#wood"},"west":{"texture":"#wood"},"up":{"texture":"#wood"},"down":{"texture":"#wood"}}},
+    {"name":"handle base","from":[9.94,1.02,7.58],"to":[11.0,1.32,8.42],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"strainer bar","from":[6.04,3.31,8.08],"to":[9.96,3.48,8.27],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"strainer wire 1","from":[6.52,3.29,8.21],"to":[6.65,3.43,9.81],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"strainer wire 2","from":[7.18,3.29,8.21],"to":[7.31,3.43,9.81],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"strainer wire 3","from":[7.84,3.29,8.21],"to":[7.97,3.43,9.81],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"strainer wire 4","from":[8.5,3.29,8.21],"to":[8.63,3.43,9.81],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"strainer wire 5","from":[9.16,3.29,8.21],"to":[9.29,3.43,9.81],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"name":"strainer crossbar","from":[6.27,3.28,8.98],"to":[9.73,3.42,9.11],"faces":{"north":{"texture":"#brass"},"east":{"texture":"#brass"},"south":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}}
+  ]
+}

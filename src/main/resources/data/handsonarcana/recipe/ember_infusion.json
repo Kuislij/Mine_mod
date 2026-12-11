@@ -1,0 +1,19 @@
+{
+  "type": "handsonarcana:infusion",
+  "reagent": "minecraft:blaze_powder",
+  "bottle": "minecraft:glass_bottle",
+  "water_mb": 250,
+  "steep_ticks": 120,
+  "result": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "custom_name": "handsonarcana.ember_infusion",
+        "custom_color": 15112243,
+        "custom_effects": [
+          {"id": "minecraft:fire_resistance", "duration": 600}
+        ]
+      }
+    }
+  }
+}

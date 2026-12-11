@@ -1,0 +1,47 @@
+{
+  "work_plane": 2.2,
+  "idle_visible": true,
+  "camera": {"position": [8, 24, -10], "target": [8, 2.2, 8.2], "fov": 43},
+  "interface": {"inventory_panel": false},
+  "inventory_drawer": {"layout": "hotbar", "always_open": true},
+  "nodes": [
+    {
+      "id": "plant", "pos": [6, 2.12, 8.25],
+      "slot": {"slot": "plant", "display": "hidden", "size": 8, "highlight": true},
+      "tooltip": "hint.handsonarcana.plant"
+    },
+    {
+      "id": "specimen", "pos": [0, 2.15, 0],
+      "pickable": false, "hidden": true
+    },
+    {
+      "id": "cuttings", "pos": [7.5, 2.16, 8.3], "hidden": true,
+      "slot": {"slot": "cuttings", "display": "flat", "size": 5.3, "counts": "hover", "highlight": true}
+    },
+    {
+      "id": "shears", "pos": [13, 2.31, 7],
+      "collider": {"from": [-2.4, 0, -2.35], "to": [2.4, 1, 2.35]},
+      "grabbable": {"lift": 0.45, "grip": [-1.25, 0.4, 1.25], "sway": 0.18},
+      "children": [
+        {
+          "id": "shears_item", "pos": [0, 0.4, 0], "rotation": [-90, 180, 0], "scale": 0.36, "pickable": false,
+          "visual": {"item": "minecraft:shears", "item_display": "none", "anchor": [8, 8, 8]}
+        }
+      ],
+      "tooltip": "item.minecraft.shears"
+    },
+    {
+      "id": "mark_left", "pos": [0, 2.8, 0], "pickable": false, "hidden": true,
+      "visual": {"model": "handsonarcana:diegesis/cut_mark"}
+    },
+    {
+      "id": "mark_right", "pos": [0, 2.8, 0], "pickable": false, "hidden": true,
+      "visual": {"model": "handsonarcana:diegesis/cut_mark"}
+    },
+    {
+      "id": "book_open", "pos": [8, 9.5, 8], "rotation": [-50, 0, 0], "scale": 1.25, "hidden": true,
+      "collider": {"from": [-5.3, -0.4, -3.9], "to": [5.3, 1.4, 3.9]},
+      "extra": {"rest": {"offset": [-4.9, -6.9, 4.9], "turn": [50, 12, 0], "scale": 0.4}}
+    }
+  ]
+}

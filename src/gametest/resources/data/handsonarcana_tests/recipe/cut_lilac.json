@@ -1,0 +1,7 @@
+{
+  "type": "handsonarcana:plant_cutting",
+  "plant": "minecraft:lilac",
+  "tool": "minecraft:shears",
+  "cut": {"x": 6, "z": 10.75, "span": 3},
+  "result": {"id": "minecraft:pink_petals", "count": 2}
+}

@@ -1,0 +1,96 @@
+package dev.handsonarcana.test;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.pockyl.diegesis.api.client.DiegesisClient;
+import com.pockyl.diegesis.api.client.StationView;
+import dev.handsonarcana.dosing.DosingEntity;
+import dev.handsonarcana.dosing.DosingStation;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+
+public final class DosingClientTest implements FabricClientGameTest {
+    private static StationView view() { return DiegesisClient.focusedStation().orElseThrow(); }
+
+    @Override public void runTest(ClientGameTestContext ctx) {
+        try (var world = ctx.worldBuilder().create()) {
+            var server = world.getServer();
+            var keys = ctx.getInput();
+            BlockPos pos = ctx.computeOnClient(mc -> mc.player.blockPosition().north(2).above());
+            server.runCommand("setblock %d %d %d minecraft:spruce_planks".formatted(pos.getX(), pos.getY()-1, pos.getZ()));
+            server.runCommand("setblock %d %d %d handsonarcana:dosing_table".formatted(pos.getX(), pos.getY(), pos.getZ()));
+            server.runCommand("item replace entity @p hotbar.1 with minecraft:potion[minecraft:potion_contents={potion:'minecraft:water'}]");
+            ctx.waitFor(mc -> mc.level.getBlockState(pos).is(DosingStation.BLOCK));
+            world.getConnection().waitForChunksRender();
+            SceneInput.openTray(ctx, pos);
+            ctx.runOnClient(mc -> view().takeFromInventory(1));
+            ctx.waitFor(mc -> mc.player.inventoryMenu.getCarried().is(Items.POTION));
+            boolean plainWater = ctx.computeOnClient(mc -> ItemStack.isSameItemSameComponents(
+                    mc.player.inventoryMenu.getCarried(), PotionContents.createItemStack(Items.POTION, Potions.WATER)));
+            if (!plainWater) throw new AssertionError("Fixture must start with an ordinary water bottle");
+            SceneInput.hover(ctx, "bottle", 0);
+            ctx.takeScreenshot("dosing-bottle-rest");
+            keys.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            ctx.waitFor(mc -> view().state().getTank(DosingStation.PITCHER).amount() == 250
+                    && view().state().getItem(DosingStation.DOCK).is(Items.GLASS_BOTTLE), 100);
+            // Let the opening caption leave the work surface before photographing the stream.
+            ctx.waitTicks(105);
+            SceneInput.startPour(ctx, "pitcher", 3.4f, "measure", 4.4f);
+            ctx.waitFor(mc -> view().state().getTank(DosingStation.MEASURE).amount() > 25, 300);
+            ctx.takeScreenshot("dosing-water-stream");
+            keys.releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            keys.setCursorPos(50, 50);
+            ctx.waitTicks(24);
+            int partial = ctx.computeOnClient(mc -> view().state().getTank(DosingStation.MEASURE).amount());
+            if (partial <= 0 || partial >= 250) throw new AssertionError("Expected a partial measure, got " + partial);
+            int remaining = ctx.computeOnClient(mc -> view().state().getTank(DosingStation.PITCHER).amount());
+            if (remaining + partial != 250) throw new AssertionError("Water lost during pour");
+            keys.pressKey(InputConstants.KEY_ESCAPE);
+            ctx.waitFor(mc -> !DiegesisClient.isFocused(), 80);
+            ctx.waitTicks(24);
+            SceneInput.openTray(ctx, pos);
+            ctx.waitFor(mc -> view().state().getTank(DosingStation.MEASURE).amount() == partial, 80);
+            ctx.waitFor(mc -> view().state().getItem(DosingStation.DOCK).is(Items.GLASS_BOTTLE), 40);
+
+            SceneInput.startPour(ctx, "pitcher", 3.4f, "measure", 4.4f);
+            try {
+                ctx.waitFor(mc -> view().state().getItem(DosingStation.DOCK).is(Items.POTION), 400);
+            } catch (AssertionError timedOut) {
+                ctx.takeScreenshot("unfinished-dose");
+                String state = ctx.computeOnClient(mc -> "pitcher=" + view().state().getTank(DosingStation.PITCHER)
+                        + ", measure=" + view().state().getTank(DosingStation.MEASURE)
+                        + ", dock=" + view().state().getItem(DosingStation.DOCK)
+                        + ", held=" + view().node("pitcher").orElseThrow().isHeld());
+                throw new AssertionError("Bottle was not filled after resuming: " + state, timedOut);
+            }
+            keys.releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            ctx.waitTicks(16);
+            SceneInput.hover(ctx, "bottle", 0);
+            keys.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            ctx.waitFor(mc -> mc.player.inventoryMenu.getCarried().is(Items.POTION), 80);
+            keys.pressKey(InputConstants.KEY_ESCAPE);
+            ctx.waitFor(mc -> !DiegesisClient.isFocused(), 80);
+            world.getConnection().waitForServerboundPackets();
+            boolean conserved = server.computeOnServer(s -> {
+                var inv = world.getConnection().getServerPlayer().getInventory();
+                int water = 0;
+                for (int i = 0; i < inv.getContainerSize(); i++) {
+                    var stack = inv.getItem(i);
+                    if (stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER)) {
+                        water += stack.getCount();
+                    }
+                }
+                var entity = (DosingEntity) world.getConnection().getServerLevel().getBlockEntity(pos);
+                var state = entity.stationState();
+                return water == 1 && inv.countItem(Items.GLASS_BOTTLE) == 0 && state.getItem(DosingStation.DOCK).isEmpty()
+                        && state.getTank(DosingStation.MEASURE).isEmpty() && state.getTank(DosingStation.PITCHER).isEmpty();
+            });
+            if (!conserved) throw new AssertionError("Expected exactly the original bottle of water");
+        }
+    }
+}

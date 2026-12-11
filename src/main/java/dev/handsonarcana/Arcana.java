@@ -6,6 +6,9 @@ import com.pockyl.diegesis.api.state.StationSchema;
 import com.pockyl.diegesis.api.station.StationType;
 import dev.handsonarcana.mortar.*;
 import dev.handsonarcana.recipe.MortarRecipe;
+import dev.handsonarcana.recipe.InfusionRecipe;
+import dev.handsonarcana.recipe.PlantCuttingRecipe;
+import dev.handsonarcana.herbs.HerbBoard;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder;
 import net.minecraft.world.level.gamerules.GameRule;
@@ -48,6 +51,10 @@ public final class Arcana implements ModInitializer {
     }
 
     @Override public void onInitialize() {
+        InfusionRecipe.register();
+        PlantCuttingRecipe.register();
+        HerbBoard.register();
+        dev.handsonarcana.dosing.DosingStation.register();
         Registry.register(BuiltInRegistries.BLOCK, BLOCK_KEY, BLOCK);
         var itemKey = ResourceKey.create(Registries.ITEM, MORTAR);
         Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(BLOCK,

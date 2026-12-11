@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -24,7 +25,6 @@ public class MortarClientTest implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext ctx) {
         try (var world = ctx.worldBuilder().create()) {
             var server = world.getServer();
-            var keys = ctx.getInput();
             boolean brewing = FabricLoader.getInstance().isModLoaded("handson_vanilla");
             var input = brewing ? Items.SUGAR_CANE : Items.POPPY;
             var result = brewing ? Items.SUGAR : Items.DYE.red();
@@ -41,39 +41,7 @@ public class MortarClientTest implements FabricClientGameTest {
             server.runCommand("item replace entity @p hotbar.1 with minecraft:" + (brewing ? "sugar_cane" : "poppy"));
             ctx.waitFor(mc -> mc.level.getBlockState(station).is(Arcana.BLOCK));
             world.getConnection().waitForChunksRender();
-            keys.lookAt(station);
-            ctx.waitTicks(3);
-            keys.pressKey(options -> options.keyUse);
-            ctx.waitFor(mc -> DiegesisClient.isFocused() && DiegesisClient.arrival() > 0.97f, 160);
-            var book = new MortarBook();
-            ctx.waitFor(mc -> book.pages(view()).stream().anyMatch(page -> page.result().is(result)
-                    && page.ingredients().getFirst().test(new ItemStack(input))), 60);
-            ctx.runOnClient(mc -> view().takeFromInventory(1));
-            ctx.waitFor(mc -> mc.player.inventoryMenu.getCarried().is(input), 60);
-            point(ctx, 7, 5.9f, 9);
-            ctx.takeScreenshot("mortar-placing");
-            keys.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
-            ctx.waitFor(mc -> view().state().getItem(MortarLogic.BOWL).is(input), 60);
-            ctx.getInput().setCursorPos(50, 50);
-            ctx.waitTicks(125);
-            ctx.takeScreenshot("mortar-loaded");
-            point(ctx, 13.9f, 5.1f, 7);
-            keys.holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
-            for (int i = 0; i < 80; i++) {
-                double angle = i * 0.48;
-                point(ctx, 7 + (float)Math.cos(angle)*2.6f, 6, 9 + (float)Math.sin(angle)*2.6f);
-                if (i == 9) ctx.takeScreenshot("mortar-grinding");
-                if (ctx.computeOnClient(mc -> view().state().getItem(MortarLogic.PRODUCT).is(result))) break;
-            }
-            keys.releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
-            ctx.waitFor(mc -> view().state().getItem(MortarLogic.PRODUCT).is(result), 40);
-            ctx.waitTicks(16);
-            point(ctx, 7, 6, 9);
-            ctx.takeScreenshot("mortar-finished");
-            keys.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
-            ctx.waitFor(mc -> mc.player.inventoryMenu.getCarried().is(result), 60);
-            keys.pressKey(InputConstants.KEY_ESCAPE);
-            ctx.waitFor(mc -> !DiegesisClient.isFocused(), 80);
+            grindOne(ctx, station, input, result);
             world.getConnection().waitForServerboundPackets();
             boolean paid = server.computeOnServer(s -> {
                 var inv = world.getConnection().getServerPlayer().getInventory();
@@ -82,6 +50,44 @@ public class MortarClientTest implements FabricClientGameTest {
             if (!paid) throw new AssertionError("Expected one product and no remaining ingredient");
             if (brewing) brewSugar(ctx, world, station);
         }
+    }
+
+    static void grindOne(ClientGameTestContext ctx, BlockPos station, Item input, Item result) {
+        var keys = ctx.getInput();
+        keys.lookAt(station);
+        ctx.waitTicks(3);
+        keys.pressKey(options -> options.keyUse);
+        ctx.waitFor(mc -> DiegesisClient.isFocused() && DiegesisClient.arrival() > 0.97f, 160);
+        var book = new MortarBook();
+        ctx.waitFor(mc -> book.pages(view()).stream().anyMatch(page -> page.result().is(result)
+                && page.ingredients().getFirst().test(new ItemStack(input))), 60);
+        int slot = SceneInput.hotbarSlot(ctx, input);
+        ctx.runOnClient(mc -> view().takeFromInventory(slot));
+        ctx.waitFor(mc -> mc.player.inventoryMenu.getCarried().is(input), 60);
+        SceneInput.point(ctx, 7, 5.9f, 9);
+        ctx.takeScreenshot("mortar-placing");
+        keys.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        ctx.waitFor(mc -> view().state().getItem(MortarLogic.BOWL).is(input), 60);
+        ctx.getInput().setCursorPos(50, 50);
+        ctx.waitTicks(125);
+        ctx.takeScreenshot("mortar-loaded");
+        SceneInput.point(ctx, 13.9f, 5.1f, 7);
+        keys.holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        for (int i = 0; i < 80; i++) {
+            double angle = i * 0.48;
+            SceneInput.point(ctx, 7 + (float)Math.cos(angle)*2.6f, 6, 9 + (float)Math.sin(angle)*2.6f);
+            if (i == 9) ctx.takeScreenshot("mortar-grinding");
+            if (ctx.computeOnClient(mc -> view().state().getItem(MortarLogic.PRODUCT).is(result))) break;
+        }
+        keys.releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        ctx.waitFor(mc -> view().state().getItem(MortarLogic.PRODUCT).is(result), 40);
+        ctx.waitTicks(16);
+        SceneInput.point(ctx, 7, 6, 9);
+        ctx.takeScreenshot("mortar-finished");
+        keys.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        ctx.waitFor(mc -> mc.player.inventoryMenu.getCarried().is(result), 60);
+        keys.pressKey(InputConstants.KEY_ESCAPE);
+        ctx.waitFor(mc -> !DiegesisClient.isFocused(), 80);
     }
 
     private static void brewSugar(ClientGameTestContext ctx, TestSingleplayerContext world, BlockPos pos) {
@@ -119,23 +125,4 @@ public class MortarClientTest implements FabricClientGameTest {
     }
 
     private static StationView view() { return DiegesisClient.focusedStation().orElseThrow(); }
-
-    // Invert the public scene projection for the current camera and aspect ratio.
-    private static void point(ClientGameTestContext ctx, float x, float y, float z) {
-        double[] xy = ctx.computeOnClient(mc -> {
-            StationView view = view();
-            float u = .5f, v = .5f;
-            for (int i = 0; i < 6; i++) {
-                var p = view.screenOn(u, v, y).orElseThrow();
-                var a = view.screenOn(u + .001f, v, y).orElseThrow().sub(p);
-                var b = view.screenOn(u, v + .001f, y).orElseThrow().sub(p);
-                float dx = x - p.x, dz = z - p.z, det = a.x*b.z - b.x*a.z;
-                u += .001f * (dx*b.z - dz*b.x) / det;
-                v += .001f * (dz*a.x - dx*a.z) / det;
-            }
-            return new double[]{u*mc.getWindow().getScreenWidth(), v*mc.getWindow().getScreenHeight()};
-        });
-        ctx.getInput().setCursorPos(xy[0], xy[1]);
-        ctx.waitTick();
-    }
 }

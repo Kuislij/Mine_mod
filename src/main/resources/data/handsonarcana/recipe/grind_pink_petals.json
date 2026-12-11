@@ -1,0 +1,14 @@
+{
+  "type": "handsonarcana:grinding",
+  "ingredient": "minecraft:pink_petals",
+  "steps": [{"grind": 24}],
+  "result": {
+    "id": "minecraft:pink_dye",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {"translate": "item.handsonarcana.peony_powder"},
+      "minecraft:custom_data": {"handsonarcana": {"peony_powder": 1}}
+    }
+  },
+  "powder_rgb": 14586802
+}

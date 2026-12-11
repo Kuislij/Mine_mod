@@ -11,5 +11,7 @@
 | [Alchemist’s Workshop, itch.io](https://frodigefrodo.itch.io/alchemists-workshop-pixel-art-asset-pack-with-animations) | Палитра и иерархия крупной посуды и мелких принадлежностей | frodigefrodo, витрина для просмотра |
 | [Blockbench](https://www.blockbench.net/) · [каталог плагинов](https://www.blockbench.net/plugins) | Java Block/Item, пиксельная сетка, режим Display | Редактор; условия плагинов индивидуальны |
 | [Planet Minecraft](https://www.planetminecraft.com/texture-packs/tag/alchemy/) · [ArtStation](https://www.artstation.com/search?sort_by=relevance&query=apothecary) · [MCModels](https://mcmodels.net/) | Подборки мастерских, материалов, свечей и стекла | Каталоги для поиска; права на конкретные работы не приобретались |
+| [Arcle’s Medieval Containers](https://www.planetminecraft.com/texture-pack/arcle-s-medieval-containers/) | Пропорции средневековой настольной посуды в игровом масштабе | Arcle, визуальный референс |
+| [Medieval Alchemist Store](https://redbluepixelstudio.artstation.com/store/aDP1M/medieval-alchemist-store) · [Alchemist Props](https://mcmodels.net/products/14161/alchemist-props-alchemist-outfit) | Сравнить силуэты высокого кувшина и низкого мерника на заполненном столе | Коммерческие витрины Red Blue Pixel Studio и ShizuArt Furniture, просмотр |
 
 Для сцены сверяемся с физической постановкой Kingdom Come: Deliverance II, переходами ингредиента Potion Craft, мастерскими Hogwarts Legacy и рукописями Skyrim. Minecraft Dungeons задаёт ориентир по читаемости небольших моделей. Все игровые ресурсы ступки созданы для проекта.

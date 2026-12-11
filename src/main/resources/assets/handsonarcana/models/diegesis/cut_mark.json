@@ -1,0 +1,11 @@
+{
+  "textures": {
+    "particle": "handsonarcana:block/brass",
+    "mark": "handsonarcana:block/verdigris",
+    "brass": "handsonarcana:block/brass"
+  },
+  "elements": [
+    {"name":"cutting guide","from":[7.72,0,7.22],"to":[8.28,0.18,8.78],"faces":{"north":{"texture":"#mark"},"east":{"texture":"#mark"},"south":{"texture":"#mark"},"west":{"texture":"#mark"},"up":{"texture":"#mark"},"down":{"texture":"#mark"}}},
+    {"name":"graduation","from":[7.72,0.18,7.79],"to":[8.28,0.20,8.21],"faces":{"up":{"texture":"#brass"}}}
+  ]
+}

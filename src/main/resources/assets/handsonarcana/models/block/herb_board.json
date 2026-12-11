@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "handsonarcana:block/walnut",
+    "wood": "handsonarcana:block/walnut",
+    "field": "minecraft:block/stripped_birch_log_top",
+    "edge": "handsonarcana:block/brass",
+    "green": "handsonarcana:block/verdigris"
+  },
+  "elements": [
+    {"name":"walnut frame","from":[0.25,0,0.75],"to":[15.75,1.55,15.25],"faces":{"north":{"texture":"#wood"},"east":{"texture":"#wood"},"south":{"texture":"#wood"},"west":{"texture":"#wood"},"up":{"texture":"#wood"},"down":{"texture":"#wood"}}},
+    {"name":"birch cutting surface","from":[1,1.55,1.5],"to":[14.95,2,14.55],"faces":{"north":{"texture":"#field"},"east":{"texture":"#field"},"south":{"texture":"#field"},"west":{"texture":"#field"},"up":{"texture":"#field"},"down":{"texture":"#field"}}},
+    {"name":"tool rest","from":[12,2,4.2],"to":[15.2,2.2,10.3],"faces":{"north":{"texture":"#wood"},"east":{"texture":"#wood"},"south":{"texture":"#wood"},"west":{"texture":"#wood"},"up":{"texture":"#wood"},"down":{"texture":"#wood"}}},
+    {"name":"tool rest inlay","from":[12.15,2.2,4.35],"to":[15,2.28,10.15],"faces":{"north":{"texture":"#green"},"east":{"texture":"#green"},"south":{"texture":"#green"},"west":{"texture":"#green"},"up":{"texture":"#green"},"down":{"texture":"#green"}}},
+    {"name":"brass pin","from":[1.05,2,1.55],"to":[1.57,2.1,2.0700000000000003],"faces":{"north":{"texture":"#edge"},"east":{"texture":"#edge"},"south":{"texture":"#edge"},"west":{"texture":"#edge"},"up":{"texture":"#edge"},"down":{"texture":"#edge"}}},
+    {"name":"brass pin","from":[1.05,2,13.85],"to":[1.57,2.1,14.37],"faces":{"north":{"texture":"#edge"},"east":{"texture":"#edge"},"south":{"texture":"#edge"},"west":{"texture":"#edge"},"up":{"texture":"#edge"},"down":{"texture":"#edge"}}},
+    {"name":"brass pin","from":[14.35,2,1.55],"to":[14.87,2.1,2.0700000000000003],"faces":{"north":{"texture":"#edge"},"east":{"texture":"#edge"},"south":{"texture":"#edge"},"west":{"texture":"#edge"},"up":{"texture":"#edge"},"down":{"texture":"#edge"}}},
+    {"name":"brass pin","from":[14.35,2,13.85],"to":[14.87,2.1,14.37],"faces":{"north":{"texture":"#edge"},"east":{"texture":"#edge"},"south":{"texture":"#edge"},"west":{"texture":"#edge"},"up":{"texture":"#edge"},"down":{"texture":"#edge"}}}
+  ]
+}

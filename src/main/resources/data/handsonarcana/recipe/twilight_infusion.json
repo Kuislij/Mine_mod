@@ -1,0 +1,22 @@
+{
+  "type": "handsonarcana:infusion",
+  "reagent": {
+    "fabric:type": "fabric:components",
+    "base": "minecraft:pink_dye",
+    "components": {"minecraft:custom_data": {"handsonarcana": {"peony_powder": 1}}}
+  },
+  "bottle": "minecraft:glass_bottle",
+  "water_mb": 250,
+  "steep_ticks": 100,
+  "preparation": {"cut": "handsonarcana:cut_peony", "grind": "handsonarcana:grind_pink_petals"},
+  "result": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "custom_name": "handsonarcana.twilight_infusion",
+        "custom_color": 7890872,
+        "custom_effects": [{"id": "minecraft:night_vision", "duration": 1200}]
+      }
+    }
+  }
+}

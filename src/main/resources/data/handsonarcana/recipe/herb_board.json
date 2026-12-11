@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "PPP"
+  ],
+  "key": {
+    "S": "minecraft:shears",
+    "P": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "handsonarcana:herb_board"
+  }
+}

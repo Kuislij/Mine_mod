@@ -1,0 +1,8 @@
+{
+  "type": "handsonarcana:infusion",
+  "reagent": "minecraft:flint",
+  "bottle": "minecraft:bowl",
+  "water_mb": 60,
+  "steep_ticks": 40,
+  "result": {"id": "minecraft:potion"}
+}

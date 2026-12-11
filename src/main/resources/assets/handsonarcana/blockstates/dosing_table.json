@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "handsonarcana:block/dosing_table"
+    }
+  }
+}

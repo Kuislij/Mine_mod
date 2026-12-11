@@ -1,0 +1,7 @@
+{
+  "type": "handsonarcana:plant_cutting",
+  "plant": "minecraft:peony",
+  "tool": "minecraft:shears",
+  "cut": {"x": 7.5, "z": 7.5, "span": 4},
+  "result": {"id": "minecraft:pink_petals"}
+}
